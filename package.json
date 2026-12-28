@@ -1,0 +1,14 @@
+{
+  "name": "asset-preview",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Webpage to preview Blender models exported as glTF/GLB.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "serve": "python3 -m http.server 8000"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  }
+}

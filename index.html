@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blender Model Preview</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Blender Model Preview</h1>
+    <p class="hint">Drop a <strong>.glb</strong> / <strong>.gltf</strong> exported from Blender — or load the sample. Drag to orbit, scroll to zoom, right-drag to pan.</p>
+  </header>
+
+  <main>
+    <section id="canvas-wrap" aria-label="3D model viewport" tabindex="0">
+      <div id="drop-hint" aria-hidden="true">Drop .glb / .gltf here</div>
+    </section>
+
+    <aside>
+      <div id="error" role="alert" hidden></div>
+      <p id="status" aria-live="polite">Loading sample model…</p>
+
+      <div class="row">
+        <label class="btn" for="file-input">Choose file…</label>
+        <input id="file-input" type="file" accept=".glb,.gltf,.blend" hidden>
+        <button id="load-sample" type="button">Load sample</button>
+      </div>
+
+      <form id="url-form" class="row">
+        <input id="url-input" type="url" placeholder="https://…/model.glb" aria-label="Model URL">
+        <button type="submit">Load URL</button>
+      </form>
+
+      <fieldset>
+        <legend>View</legend>
+        <label><input id="autorotate" type="checkbox" checked> Auto-rotate</label>
+        <label><input id="wireframe" type="checkbox"> Wireframe <kbd>W</kbd></label>
+        <label><input id="grid" type="checkbox" checked> Grid</label>
+        <label><input id="environment" type="checkbox" checked> Studio lighting</label>
+        <button id="reset-view" type="button">Reset view <kbd>R</kbd></button>
+      </fieldset>
+
+      <div id="anim-controls" hidden>
+        <label for="anim-select">Animation</label>
+        <select id="anim-select"></select>
+        <button id="play-btn" type="button">Pause</button>
+      </div>
+
+      <h2>Model info</h2>
+      <dl id="stats"><dt>—</dt><dd>No model yet</dd></dl>
+
+      <details id="objects-section">
+        <summary>Objects <span id="object-count" aria-label="object count"></span></summary>
+        <p class="hint">Click an object to focus the camera on it.</p>
+        <ul id="object-list"></ul>
+      </details>
+
+      <details>
+        <summary>How to export from Blender</summary>
+        <ol>
+          <li><strong>File → Export → glTF (GLB)</strong></li>
+          <li>Format: <strong>GLB</strong> (single file — textures &amp; animations embedded)</li>
+          <li>Check <strong>Apply transforms</strong>; enable <strong>Animations</strong> if the model has any</li>
+          <li>Drop the resulting <code>.glb</code> into the viewport above</li>
+        </ol>
+        <p>.blend files are Blender’s native binary format and cannot be rendered in a browser — export first.</p>
+      </details>
+    </aside>
+  </main>
+
+  <script type="module" src="js/viewer.js"></script>
+</body>
+</html>
